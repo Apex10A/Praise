@@ -55,18 +55,8 @@ export default function BuildNotes() {
                     aria-hidden="true"
                   />
                 </div>
-                <span
-                  className={`absolute left-3 top-3 rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider ${
-                    entry.hasVideo
-                      ? "border border-accent/30 bg-accent/10 text-accent"
-                      : "border border-slate/30 bg-navy/80 text-slate"
-                  }`}
-                >
-                  {entry.hasVideo
-                    ? entry.duration
-                      ? `Watch · ${entry.duration}`
-                      : "Watch"
-                    : "Video coming soon"}
+                <span className="absolute left-3 top-3 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-accent">
+                  {entry.duration ? `Watch · ${entry.duration}` : "Watch"}
                 </span>
               </div>
 
@@ -90,7 +80,7 @@ export default function BuildNotes() {
                   ))}
                 </ul>
                 <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent">
-                  {entry.hasVideo ? "Watch walkthrough" : "Read build notes"}
+                  Watch walkthrough
                   <ArrowRight
                     className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
                     aria-hidden="true"

@@ -8,15 +8,13 @@ export interface BuildNoteEntry {
   summary: string;
   topics: string[];
   duration?: string;
-  videoUrl?: string;
-  hasVideo: boolean;
   href: string;
 }
 
 export function getBuildNotes(): BuildNoteEntry[] {
   return getAllCaseStudies()
     .filter((caseStudy) => {
-      if (!caseStudy.buildNote) {
+      if (!caseStudy.buildNote?.videoUrl) {
         return false;
       }
       const project = getProjectBySlug(caseStudy.slug);
@@ -32,8 +30,6 @@ export function getBuildNotes(): BuildNoteEntry[] {
         summary: buildNote.summary,
         topics: buildNote.topics,
         duration: buildNote.duration,
-        videoUrl: buildNote.videoUrl,
-        hasVideo: Boolean(buildNote.videoUrl),
         href: `/projects/${caseStudy.slug}#build-notes`,
       };
     });

@@ -24,7 +24,7 @@ export default function Contact() {
         <h3 className="mb-4 text-3xl font-bold tracking-tight text-lightest-slate sm:text-4xl">
           {DATA.hiring.headline}
         </h3>
-        <p className="mb-8 leading-relaxed text-slate">{DATA.hiring.message}</p>
+        <p className="mb-8 leading-relaxed text-light-slate">{DATA.hiring.message}</p>
 
         <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
           <a

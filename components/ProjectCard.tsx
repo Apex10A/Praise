@@ -5,9 +5,15 @@ import { motion } from "framer-motion";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import ProjectThumbnail from "@/components/ProjectThumbnail";
-import { hasCaseStudy, PROJECT_CATEGORY_LABELS } from "@/lib/projects";
+import {
+  hasCaseStudy,
+  PROJECT_CATEGORY_LABELS,
+  PROJECT_STATUS_LABELS,
+} from "@/lib/projects";
 import { getCaseStudyBySlug } from "@/lib/case-studies";
 import type { Project } from "@/lib/types";
+
+const MAX_VISIBLE_TECHNOLOGIES = 5;
 
 interface ProjectCardProps {
   project: Project;
@@ -21,6 +27,7 @@ export default function ProjectCard({
   variant = "default",
 }: ProjectCardProps) {
   const isFeatured = variant === "featured";
+  const titleHref = project.external ?? project.github;
   const showCaseStudy = hasCaseStudy(project.slug);
   const buildNote = showCaseStudy
     ? getCaseStudyBySlug(project.slug)?.buildNote
@@ -41,19 +48,21 @@ export default function ProjectCard({
           }`}
         />
 
-        <div className="z-10 sm:order-2 sm:col-span-5">
+        <div
+          className={`z-10 sm:order-2 ${isFeatured ? "sm:col-span-8" : "sm:col-span-5"}`}
+        >
           <div className="mb-3 flex flex-wrap items-center gap-2">
             <span className="rounded-full border border-accent/20 bg-accent/5 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-accent">
               {PROJECT_CATEGORY_LABELS[project.category]}
             </span>
-            {project.status === "coming-soon" && (
+            {project.status && PROJECT_STATUS_LABELS[project.status] && (
               <span className="rounded-full border border-slate/30 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-slate">
-                Coming Soon
+                {PROJECT_STATUS_LABELS[project.status]}
               </span>
             )}
           </div>
 
-          <h3 className={isFeatured ? "text-lg" : "text-base"}>
+          <h3 className={isFeatured ? "text-xl" : "text-lg"}>
             {showCaseStudy ? (
               <Link
                 className="inline-flex items-baseline font-medium leading-tight text-lightest-slate hover:text-accent focus-visible:text-accent group/link"
@@ -67,10 +76,10 @@ export default function ProjectCard({
                   </span>
                 </span>
               </Link>
-            ) : (
+            ) : titleHref ? (
               <a
                 className="inline-flex items-baseline font-medium leading-tight text-lightest-slate hover:text-accent focus-visible:text-accent group/link"
-                href={project.external}
+                href={titleHref}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -82,16 +91,20 @@ export default function ProjectCard({
                   </span>
                 </span>
               </a>
+            ) : (
+              <span className="font-medium leading-tight text-lightest-slate">
+                {project.title}
+              </span>
             )}
           </h3>
 
           {isFeatured && (
-            <p className="mt-2 text-sm font-medium leading-normal text-light-slate">
+            <p className="mt-2 text-base font-medium leading-normal text-lightest-slate">
               {project.tagline}
             </p>
           )}
 
-          <p className="mt-2 text-sm leading-normal text-slate">
+          <p className="mt-2 text-[15px] leading-relaxed text-light-slate">
             {project.description}
           </p>
 
@@ -105,7 +118,7 @@ export default function ProjectCard({
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             )}
-            {buildNote && (
+            {buildNote?.videoUrl && (
               <Link
                 href={`/projects/${project.slug}#build-notes`}
                 className="z-20 inline-flex items-center gap-1 text-sm text-slate hover:text-accent"
@@ -114,28 +127,32 @@ export default function ProjectCard({
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             )}
-            <a
-              href={project.external}
-              target="_blank"
-              rel="noreferrer"
-              className="z-20 inline-flex items-center gap-1 text-sm text-slate hover:text-accent"
-            >
-              Live demo
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noreferrer"
-              className="z-20 text-slate hover:text-accent"
-              aria-label={`View ${project.title} source code`}
-            >
-              <SiGithub size={18} />
-            </a>
+            {project.external && (
+              <a
+                href={project.external}
+                target="_blank"
+                rel="noreferrer"
+                className="z-20 inline-flex items-center gap-1 text-sm text-slate hover:text-accent"
+              >
+                Live demo
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            )}
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noreferrer"
+                className="z-20 text-slate hover:text-accent"
+                aria-label={`View ${project.title} source code`}
+              >
+                <SiGithub size={18} />
+              </a>
+            )}
           </div>
 
           <ul className="mt-4 flex flex-wrap" aria-label="Technologies used">
-            {project.technologies.map((tech) => (
+            {project.technologies.slice(0, MAX_VISIBLE_TECHNOLOGIES).map((tech) => (
               <li key={tech} className="mr-1.5 mt-2">
                 <div className="flex items-center rounded-full bg-accent/10 px-3 py-1 text-xs font-medium leading-5 text-accent">
                   {tech}
@@ -145,7 +162,9 @@ export default function ProjectCard({
           </ul>
         </div>
 
-        <div className="z-10 sm:order-1 sm:col-span-3 mt-2 sm:mt-0">
+        <div
+          className={`z-10 mt-2 sm:order-1 sm:mt-0 ${isFeatured ? "sm:col-span-8" : "sm:col-span-3"}`}
+        >
           {showCaseStudy ? (
             <Link
               href={`/projects/${project.slug}`}

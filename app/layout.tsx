@@ -10,7 +10,7 @@ const gabarito = Gabarito({
 export const metadata: Metadata = {
   title: "Praise Afolabi | Frontend Engineer",
   description:
-    "Frontend engineer who builds accessible, pixel-perfect interfaces and writes unit, integration, and E2E tests.",
+    "Frontend engineer in Nigeria with 1.5+ years of professional experience building accessible web and mobile products with Next.js, React, and TypeScript.",
 };
 
 export default function RootLayout({

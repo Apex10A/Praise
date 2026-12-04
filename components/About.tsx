@@ -29,7 +29,7 @@ export default function About() {
 
         <div className="text-left">
           <p
-            className="text-slate leading-relaxed whitespace-pre-wrap"
+            className="text-light-slate leading-relaxed whitespace-pre-wrap"
             dangerouslySetInnerHTML={{
               __html: DATA.about.replace(/\n/g, "<br />"),
             }}

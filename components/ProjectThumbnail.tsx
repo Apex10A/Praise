@@ -27,7 +27,7 @@ export default function ProjectThumbnail({
         isDetail
           ? "aspect-[16/10] rounded-lg border border-slate/40 lg:aspect-[5/3]"
           : "rounded-md border border-slate/30",
-        !isDetail && (featured ? "aspect-[4/3]" : "aspect-video"),
+        !isDetail && (featured ? "aspect-[16/10]" : "aspect-video"),
         className
       )}
     >
@@ -39,7 +39,9 @@ export default function ProjectThumbnail({
         sizes={
           isDetail
             ? "(max-width: 1024px) 100vw, 55vw"
-            : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
+            : featured
+              ? "(max-width: 1024px) 100vw, 640px"
+              : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
         }
         className={cn(
           "transition duration-500 ease-out",

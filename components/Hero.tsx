@@ -21,7 +21,7 @@ export default function Hero() {
         <p className="mt-2 text-2xl font-bold tracking-tight text-slate sm:text-4xl">
           {DATA.headlineAccent}
         </p>
-        <p className="mt-6 max-w-lg leading-relaxed text-slate">{DATA.intro}</p>
+        <p className="mt-6 max-w-lg leading-relaxed text-light-slate">{DATA.intro}</p>
       </motion.div>
     </section>
   );

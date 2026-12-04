@@ -1,4 +1,5 @@
 export type ProjectCategory =
+  | "full-stack"
   | "security"
   | "developer-tools"
   | "testing"
@@ -6,7 +7,7 @@ export type ProjectCategory =
   | "productivity"
   | "e-commerce";
 
-export type ProjectStatus = "live" | "coming-soon";
+export type ProjectStatus = "live" | "in-progress" | "paused";
 
 export interface Project {
   slug: string;
@@ -17,8 +18,10 @@ export interface Project {
   category: ProjectCategory;
   status?: ProjectStatus;
   technologies: string[];
-  github: string;
-  external: string;
+  /** Omit when the repo is private; the source link is hidden. */
+  github?: string;
+  /** Omit when there is no live demo; the demo link is hidden. */
+  external?: string;
   image: string;
 }
 

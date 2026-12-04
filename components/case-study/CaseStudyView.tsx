@@ -11,7 +11,7 @@ import CaseStudySection, {
   CaseStudyLimitationList,
   CaseStudyOutcomeList,
 } from "@/components/case-study/CaseStudySection";
-import { PROJECT_CATEGORY_LABELS } from "@/lib/projects";
+import { PROJECT_CATEGORY_LABELS, PROJECT_STATUS_LABELS } from "@/lib/projects";
 import type { CaseStudy, Project } from "@/lib/types";
 
 interface CaseStudyViewProps {
@@ -28,7 +28,7 @@ function BuildNotesSection({
 }) {
   const buildNote = caseStudy.buildNote;
 
-  if (!buildNote) {
+  if (!buildNote?.videoUrl) {
     return null;
   }
 
@@ -51,18 +51,10 @@ function BuildNotesSection({
         </ul>
       )}
 
-      {buildNote.videoUrl ? (
-        <VideoEmbed
-          url={buildNote.videoUrl}
-          title={`${project.title} build walkthrough`}
-        />
-      ) : (
-        <p className="rounded-md border border-dashed border-slate/30 bg-light-navy/20 p-5 text-light-slate">
-          Video walkthrough coming soon — this page will host a recording
-          documenting how this project was built, the tradeoffs involved, and
-          what broke along the way.
-        </p>
-      )}
+      <VideoEmbed
+        url={buildNote.videoUrl}
+        title={`${project.title} build walkthrough`}
+      />
     </CaseStudySection>
   );
 }
@@ -80,9 +72,9 @@ export default function CaseStudyView({
               <span className="rounded-full border border-accent/20 bg-accent/5 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-accent">
                 {PROJECT_CATEGORY_LABELS[project.category]}
               </span>
-              {project.status === "coming-soon" && (
+              {project.status && PROJECT_STATUS_LABELS[project.status] && (
                 <span className="rounded-full border border-slate/30 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-slate">
-                  Coming Soon
+                  {PROJECT_STATUS_LABELS[project.status]}
                 </span>
               )}
             </div>
@@ -95,26 +87,30 @@ export default function CaseStudyView({
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate/15 pt-6">
-              <a
-                href={project.external}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
-              >
-                Live demo
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-slate hover:text-accent"
-                aria-label={`View ${project.title} source code`}
-              >
-                <SiGithub size={18} />
-                Source code
-              </a>
-              {caseStudy.buildNote && (
+              {project.external && (
+                <a
+                  href={project.external}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+                >
+                  Live demo
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+              )}
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-slate hover:text-accent"
+                  aria-label={`View ${project.title} source code`}
+                >
+                  <SiGithub size={18} />
+                  Source code
+                </a>
+              )}
+              {caseStudy.buildNote?.videoUrl && (
                 <Link
                   href="#build-notes"
                   className="inline-flex items-center gap-1.5 text-sm font-medium text-slate hover:text-accent"
@@ -209,10 +205,10 @@ export default function CaseStudyView({
 
         <footer className="mt-12 border-t border-slate/20 pt-8 lg:mt-14">
           <Link
-            href="/#build-notes"
+            href="/#projects"
             className="text-sm font-medium text-slate transition hover:text-accent"
           >
-            ← View all build notes
+            ← View all projects
           </Link>
         </footer>
       </article>

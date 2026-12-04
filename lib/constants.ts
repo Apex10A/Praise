@@ -3,95 +3,121 @@ import type { Experience, Project } from "@/lib/types";
 export const DATA = {
   name: "Praise Afolabi",
   role: "Frontend Engineer",
-  location: "Akure, Ondo State",
+  location: "Lagos/Akure, Nigeria",
   phone: "+234 816 086 2773",
   email: "pafolabi740@gmail.com",
   headline: "I build accessible frontends.",
   headlineAccent: "I write the tests too.",
   intro:
-    "I ship pixel-perfect interfaces backed by unit, integration, and E2E tests.",
-  about: `I'm a frontend engineer who builds polished, accessible UI and writes the tests that back it up. Testing is part of how I ship components, structure state, and catch regressions before they reach users.
+    "Frontend engineer with 1.5+ years of professional experience building web and mobile products with Next.js, React, and TypeScript.",
+  about: `I'm a frontend engineer with <strong class="text-lightest-slate">1.5+ years of professional experience</strong> building web and mobile products with Next.js, React, TypeScript, and React Native. I draw in my spare time, so I care about the small design choices that make a product feel human.
 
-Currently, I'm on the Engineering team at <strong class="text-lightest-slate">Cleaques</strong>, building the frontend for a diaspora-focused travel platform. I drive work across components, tooling, and patterns, partnering with designers and engineers to keep accessibility in the foundation.
+Until November 2026 I was at <strong class="text-lightest-slate">Cleaques</strong>, where I built the complete web app for a grassroots sports platform, plus the vendor dashboard and admin panel for a travel marketplace serving the African and Caribbean diaspora.
 
-Previously, I've worked across <strong class="text-lightest-slate">fintech startups and growth-stage companies</strong>, building accessible interfaces, cross-platform components, and critical product flows under real-world constraints.
+Before that I was at <strong class="text-lightest-slate">VeendHQ</strong> in Lagos, a Techstars-backed fintech, building web and mobile screens for payroll loans and buy now, pay later. I was also a <strong class="text-lightest-slate">back-to-back HNG Internship finalist</strong>.
 
-I'm a <strong class="text-lightest-slate">two-time HNG Internship finalist</strong>, one of Africa's most competitive developer programs, which pushed me to build fast and think clearly under pressure. My testing stack includes Vitest, Playwright, and React Testing Library — covering unit, integration, and end-to-end layers, including offline PWA behavior.
+On my own projects I also work with Supabase and PostgreSQL, and I test with Vitest, Playwright, and React Testing Library.
 
-In my spare time, you can usually find me drawing, flipping through a self-development book, running a career mode on PES 17, or watching FC Barcelona — because some of us just never gave up on them.`,
+When I'm not coding you'll usually find me drawing, in a self-development book, grinding PES 17 career mode, or watching FC Barcelona. Some loyalties don't expire.`,
   experience: [
     {
       company: "Cleaques",
       role: "Frontend Engineer",
-      period: "Oct 2025 – Present",
-      location: "Remote",
+      period: "Oct 2025 – Nov 2026",
+      location: "Lagos, Nigeria",
       url: "https://app.booking.cleaques.com",
       description: [
-        "Building the frontend for a diaspora-focused travel platform covering flights, stays, and rides.",
-        "Developed a multi-service vendor dashboard for real-time listing management and integrated a digital wallet with in-app payment flows.",
-        "Crafted fluid UI animations and complex booking states using Framer Motion and Zustand.",
+        "Cleaques Sport: built the complete web app for a grassroots sports platform used by players, clubs, scouts, and fans. It includes competitions, leaderboards, a marketplace, a wallet, referrals, and Stripe payments.",
+        "Cleaques Bookings: worked on a travel marketplace for the African and Caribbean diaspora. I solely built the dashboard where vendors manage listings, bookings, and payouts, and the admin panel where staff manage the platform. I also worked on the booking flows.",
+        "Made the app more dependable by keeping users signed in securely, retrying requests when the server is busy, and keeping track of details across multi-step bookings.",
       ],
       technologies: [
         "Next.js",
+        "React",
         "TypeScript",
-        "Tailwind CSS",
-        "Framer Motion",
+        "Redux Toolkit",
+        "RTK Query",
+        "TanStack Query",
         "Zustand",
-        "Jira",
-        "Figma",
+        "next-auth",
+        "Stripe",
+        "Firebase",
       ],
     },
     {
       company: "VeendHQ",
       role: "Frontend Engineer",
-      period: "June 2025 – Nov 2025",
-      location: "Onsite · Lagos, Nigeria",
+      period: "Jun 2025 – Nov 2025",
+      location: "Lagos, Nigeria",
       url: "https://veendhq.com",
       description: [
-        "Built fintech products for payroll loans and BNPL services at a Techstars-backed startup serving civil servants.",
-        "Developed cross-platform UI components across Next.js and React Native with Chakra UI.",
-        "Owned critical financial flows — loan applications and repayment dashboards — under strict fintech design and compliance standards.",
+        "Built web and mobile screens for payroll loans, buy now, pay later, and other credit products at a Techstars-backed fintech.",
+        "Owned key customer journeys, including loan applications and the dashboards people use to track repayments.",
+        "Turned designs into accessible screens that work on any device, and shipped them through team code reviews.",
       ],
-      technologies: [
-        "Next.js",
-        "React Native",
-        "Chakra UI",
-        "Redux",
-        "Bitbucket",
-      ],
+      technologies: ["Next.js", "React Native", "Chakra UI", "Git", "Bitbucket"],
     },
     {
       company: "HNG Internship",
-      role: "Frontend Engineer",
-      period: "2022 - 2025",
+      role: "Frontend Engineer (Internship)",
+      period: "Jan 2023 – Mar 2023",
       location: "Remote",
       url: "https://hng.tech",
-      description: [
-        "Participated in the HNG Internship program for three consecutive years, learning and growing as a frontend engineer.",
-        "Worked on various projects during the internship, including a web application and a mobile application.",
-        "Collaborated with other interns and mentors to build the projects.",
-      ],
-      technologies: [
-        "Next.js",
-        "TypeScript",
-        "Tailwind CSS",
-        "React Testing Library",
-        "Playwright",
-        "Vitest",
-        "Svelte",
-        "SvelteKit",
-        "Vue 3",
-        "Redux"
-      ],
+      description: ["Back-to-back finalist in the HNG Internship, a remote internship program."],
+      technologies: [],
     },
   ] satisfies Experience[],
   projects: [
     {
+      slug: "stellarpress-laundry",
+      title: "StellarPress Laundry",
+      tagline: "A website and order system for a laundry business in Akure.",
+      description:
+        "I built this alone for a client. Customers can request a laundry service online and track their order until it's ready. Staff get a private dashboard to manage orders, customers, payments, and expenses in one place.",
+      featured: true,
+      category: "full-stack",
+      technologies: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Supabase",
+        "PostgreSQL",
+        "Tailwind CSS",
+        "Vercel",
+        "Resend",
+        "Web Push",
+        "Zod",
+      ],
+      external: "https://stellarpresslaundry.com",
+      image: "/stellarpress.png",
+    },
+    {
+      slug: "nigerian-wedding-platform",
+      title: "Nigerian Wedding Website Platform",
+      tagline: "Wedding websites made for Nigerian weddings, styled like a Lagos party flyer.",
+      description:
+        "Guests can see the programme of events and each family's aso-ebi colours, then RSVP, order aso-ebi, and request songs for the DJ. It's designed for phones first, and the demo shows a fictional couple.",
+      featured: true,
+      category: "full-stack",
+      status: "in-progress",
+      technologies: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Supabase",
+        "PostgreSQL",
+        "Zod",
+      ],
+      external: "https://wedding-party-drab.vercel.app",
+      image: "/wedding.png",
+    },
+    {
       slug: "ai-page-summarizer",
       title: "AI Page Summarizer",
-      tagline: "Manifest V3 extension with a security-first Gemini API architecture.",
+      tagline: "A Chrome extension that turns long web pages into short summaries.",
       description:
-        "Extracts content from any webpage and generates structured AI summaries. The API key lives exclusively in the background service worker — never exposed to content scripts or the popup — with bullet-point summaries, key insights, and a 24-hour URL-based cache.",
+        "Open any article, click the extension, and get the main points and key insights. It remembers recent summaries for 24 hours and keeps the user's private AI key away from the websites they visit.",
       featured: true,
       category: "security",
       technologies: [
@@ -103,15 +129,14 @@ In my spare time, you can usually find me drawing, flipping through a self-devel
         "Chrome Storage API",
       ],
       github: "https://github.com/Apex10A/AI-Page-Summarizer-Chrome-Extension",
-      external: "https://github.com/Apex10A/AI-Page-Summarizer-Chrome-Extension",
       image: "/extension.png",
     },
     {
       slug: "lantern",
       title: "Lantern — Visual Query Builder",
-      tagline: "Compose nested database filters visually — no raw SQL required.",
+      tagline: "Search a database by building filters on screen, with no code.",
       description:
-        "Schema-driven condition cards with unlimited AND/OR nesting, drag-and-drop reorder, live SQL/MongoDB/GraphQL preview, real-time validation, mock execution against sample datasets, and import/export JSON with presets and snapshots.",
+        "Databases usually need a special language to search them. Lantern lets people build a search by adding and dragging cards instead, then shows the matching code and tests it on sample data.",
       featured: true,
       category: "developer-tools",
       technologies: [
@@ -131,9 +156,9 @@ In my spare time, you can usually find me drawing, flipping through a self-devel
     {
       slug: "cryptoflow",
       title: "CryptoFlow",
-      tagline: "Live crypto terminal with real Binance streams and a violet command-deck UI.",
+      tagline: "A live dashboard for following cryptocurrency prices.",
       description:
-        "An open-source trading dashboard demo wired to CoinGecko snapshots and Binance WebSocket aggTrade feeds. Features a sidebar command deck, bento-grid charts (line, area, bar, candlestick), a filterable live activity feed for large trades, Aurora Ink theming, onboarding tour, optional trade sounds, and Oracle Mode — cryptic night-time copy for dark mode.",
+        "Prices and charts update as real trades happen, and a live feed highlights the biggest ones. Users can switch chart styles, pause the updates, and choose a light or dark look.",
       featured: true,
       category: "experiments",
       technologies: [
@@ -150,15 +175,15 @@ In my spare time, you can usually find me drawing, flipping through a self-devel
         "Binance WebSocket",
       ],
       github: "https://github.com/Apex10A/cryptograph",
-      external: "https://cryptograph-two.vercel.app/", // swap for live URL when deployed
+      external: "https://cryptograph-two.vercel.app/",
       image: "/crypto-light.png",
     },
     {
       slug: "habit-tracker-pwa",
       title: "Habit Tracker PWA",
-      tagline: "Spec-driven PWA with full unit, integration, and E2E coverage.",
+      tagline: "A habit tracker that still works without internet.",
       description:
-        "Built from a formal Technical Requirements Document with strict data contracts, deterministic route behavior, and a multi-layer test suite. Includes local authentication, habit management with streak tracking, and offline support via a custom service worker.",
+        "Users create daily habits, tick them off, and build streaks. It can be installed on a phone like a normal app, and automated tests check that the main features keep working.",
       featured: true,
       category: "testing",
       technologies: [
@@ -177,9 +202,9 @@ In my spare time, you can usually find me drawing, flipping through a self-devel
     {
       slug: "mutterbox",
       title: "MutterBox — E2EE Messaging",
-      tagline: "End-to-end encryption where the server never sees plaintext.",
+      tagline: "Private messaging that only the sender and receiver can read.",
       description:
-        "Built with the Web Crypto API using hybrid encryption — AES-GCM for message encryption and RSA-OAEP for key exchange. Private keys are generated on the client, wrapped with PBKDF2-derived keys, and stored exclusively in IndexedDB, with real-time messaging via WebSocket and optimistic UI updates.",
+        "A real-time chat app that locks each message on the sender's device and unlocks it on the receiver's. The server passes messages along but can't read them.",
       featured: false,
       category: "security",
       technologies: [
@@ -193,28 +218,29 @@ In my spare time, you can usually find me drawing, flipping through a self-devel
         "AES-GCM",
       ],
       github: "https://github.com/Apex10A/E2e-Encryption-app",
-      external: "https://github.com/Apex10A/E2e-Encryption-app",
+      external: "https://e2e-encryption-app.vercel.app",
       image: "/e2e.png",
     },
     {
       slug: "gbejaqr",
       title: "GbejaQR",
-      tagline: "Real-time QR verification to catch phishing and malicious redirects.",
+      tagline: "A QR code checker that will warn people about unsafe links.",
       description:
-        "A security-focused web application with AI-powered threat detection, deep link analysis with redirect exposure, and a privacy-first scanning engine optimized for mobile performance.",
+        "QR codes can hide scam websites. GbejaQR is being built to check where a code leads and explain in plain language whether it looks safe. Scanning isn't live yet, but visitors can join the waitlist.",
       featured: false,
       category: "security",
+      status: "in-progress",
       technologies: ["Next.js", "Framer Motion", "Tailwind CSS"],
-      github: "https://github.com/Apex10A",
+      github: "https://github.com/Apex10A/GbejaQR",
       external: "https://v0-gbeja-qr-landing-page-design.vercel.app/",
       image: "/gbejaa.png",
     },
     {
       slug: "editorial-portfolio-sveltekit",
       title: "Editorial Portfolio — SvelteKit",
-      tagline: "Newspaper-inspired portfolio exploring Svelte 5 runes and GSAP motion.",
+      tagline: "A portfolio website designed like a newspaper front page.",
       description:
-        "A framework exploration project with a front-page hero layout, editorial typography, GSAP scroll animations, a custom halftone canvas portrait renderer, and structured content sections driven by Svelte 5 runes.",
+        "A design experiment with newspaper-style headlines, a dotted print-style portrait, and smooth scroll animations. I built it to explore Svelte, a different tool from the one I normally use.",
       featured: false,
       category: "experiments",
       technologies: [
@@ -232,44 +258,42 @@ In my spare time, you can usually find me drawing, flipping through a self-devel
     {
       slug: "invoice-app",
       title: "Invoice App",
-      tagline: "Lightweight invoice management for freelancers and small businesses.",
+      tagline: "A simple invoice manager for freelancers and small businesses.",
       description:
-        "Real-time total calculations, status-based filtering, local data persistence via localStorage, and a fully responsive design with native dark mode support.",
+        "Users can create invoices, see totals add up as they type, and filter invoices by status. It works on phones and computers, includes a dark mode, and saves everything in the browser.",
       featured: false,
       category: "productivity",
       technologies: ["Next.js", "Framer Motion", "Tailwind CSS"],
-      github: "https://github.com/Apex10A",
+      github: "https://github.com/Apex10A/Invoice-app",
       external: "https://invoice-app-inky-nine.vercel.app/",
       image: "/invoice.png",
     },
     {
       slug: "vendra",
       title: "Vendra",
-      tagline: "Multi-vendor marketplace with vendor dashboards and role-based auth.",
+      tagline: "An online marketplace where many sellers can share one store.",
       description:
-        "A comprehensive e-commerce platform connecting independent sellers and customers through a unified marketplace, with real-time sales analytics, advanced product filtering, secure multi-role authentication, and order management backed by Prisma and PostgreSQL.",
+        "Shoppers can browse products from different sellers, while each seller gets a separate dashboard. The storefront and dashboard designs are in place with sample data, and the project is paused for now.",
       featured: false,
       category: "e-commerce",
-      status: "coming-soon",
+      status: "paused",
       technologies: [
         "Prisma",
         "PostgreSQL",
         "Next.js",
         "Tailwind CSS",
         "Neon.js",
-        "Redux",
       ],
-      github: "https://github.com/Apex10A",
-      external: "https://vendra.com",
+      github: "https://github.com/Apex10A/vendor-marketplace",
       image: "/vendraa.png",
     },
   ] satisfies Project[],
   education: [
     {
-      degree: "B.Eng. Software Engineering",
+      degree: "BTech Software Engineering",
       institution: "Federal University of Technology, Akure (FUTA)",
       location: "Akure, Nigeria",
-      period: "Aug 2020 – Aug 2026 (Expected)",
+      period: "Aug 2020 – Aug 2026",
       description: [
         "Building a solid foundation in software engineering principles, algorithms, data structures, and system design.",
         "Applied academic knowledge through multiple hands-on software projects covering web development, application architecture, and software optimisation.",
@@ -280,14 +304,13 @@ In my spare time, you can usually find me drawing, flipping through a self-devel
     {
       title: "HNG Internship Finalist",
       description:
-        "Back-to-back finalist in HNG 11 and HNG 12, two of Africa's most competitive developer internship programs (certified).",
+        "Back-to-back finalist in the HNG Internship.",
     },
   ],
   socials: {
     github: "https://github.com/Apex10A",
     linkedin: "https://linkedin.com/in/pafolabi740",
     twitter: "https://x.com/dev_apexxr",
-    instagram: "https://instagram.com",
     email: "mailto:pafolabi740@gmail.com",
   },
   resume: {
@@ -298,7 +321,7 @@ In my spare time, you can usually find me drawing, flipping through a self-devel
     status: "Open to opportunities",
     headline: "Let's build something solid.",
     message:
-      "I'm open to frontend engineering roles — especially teams that value accessible UI and developers who write their own tests. Whether you're hiring or just want to talk shop, my inbox is open.",
+      "I'm open to frontend engineering roles, onsite in Lagos or remote. Whether you're hiring or just want to talk shop, my inbox is open.",
   },
   navLinks: [
     { name: "About", href: "#about" },
