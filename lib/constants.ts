@@ -6,19 +6,25 @@ export const DATA = {
   location: "Lagos/Akure, Nigeria",
   phone: "+234 816 086 2773",
   email: "pafolabi740@gmail.com",
-  headline: "I build accessible frontends.",
-  headlineAccent: "I write the tests too.",
+  headline: "Frontend engineer, ready to play",
   intro:
-    "Frontend engineer with 1.5+ years of professional experience building web and mobile products with Next.js, React, and TypeScript.",
-  about: `I'm a frontend engineer with <strong class="text-lightest-slate">1.5+ years of professional experience</strong> building web and mobile products with Next.js, React, TypeScript, and React Native. I draw in my spare time, so I care about the small design choices that make a product feel human.
+    "I build accessible websites and mobile apps, with 1.5+ years of professional experience. Open to roles in Lagos or remote.",
+  about: `I'm a frontend engineer with <strong>1.5+ years of professional experience</strong> building web and mobile products with Next.js, React, TypeScript, and React Native. I draw in my spare time, so I care about the small design choices that make a product feel human.
 
-Until November 2026 I was at <strong class="text-lightest-slate">Cleaques</strong>, where I built the complete web app for a grassroots sports platform, plus the vendor dashboard and admin panel for a travel marketplace serving the African and Caribbean diaspora.
+Until November 2026 I was at <strong>Cleaques</strong>, where I built the complete web app for a grassroots sports platform, plus the vendor dashboard and admin panel for a travel marketplace serving the African and Caribbean diaspora.
 
-Before that I was at <strong class="text-lightest-slate">VeendHQ</strong> in Lagos, a Techstars-backed fintech, building web and mobile screens for payroll loans and buy now, pay later. I was also a <strong class="text-lightest-slate">back-to-back HNG Internship finalist</strong>.
+Before that I was at <strong>VeendHQ</strong> in Lagos, a Techstars-backed fintech, building web and mobile screens for payroll loans and buy now, pay later. I was also a <strong>back-to-back HNG Internship finalist</strong>.
 
 On my own projects I also work with Supabase and PostgreSQL, and I test with Vitest, Playwright, and React Testing Library.
 
 When I'm not coding you'll usually find me drawing, in a self-development book, grinding PES 17 career mode, or watching FC Barcelona. Some loyalties don't expire.`,
+  profile: [
+    { label: "Position", value: "Frontend engineer" },
+    { label: "Experience", value: "1.5+ years professional" },
+    { label: "Available for", value: "Lagos onsite or remote" },
+    { label: "Main tools", value: "Next.js, React, TypeScript, React Native" },
+    { label: "Education", value: "BTech Software Engineering, FUTA" },
+  ],
   experience: [
     {
       company: "Cleaques",
@@ -318,16 +324,15 @@ When I'm not coding you'll usually find me drawing, in a self-development book, 
     fileName: "Praise_Afolabi_CV.pdf",
   },
   hiring: {
-    status: "Open to opportunities",
-    headline: "Let's build something solid.",
+    headline: "Need a new signing?",
     message:
       "I'm open to frontend engineering roles, onsite in Lagos or remote. Whether you're hiring or just want to talk shop, my inbox is open.",
   },
   navLinks: [
-    { name: "About", href: "#about" },
-    { name: "Experience", href: "#experience" },
-    { name: "Projects", href: "#projects" },
-    { name: "Build Notes", href: "#build-notes" },
-    { name: "Contact", href: "#contact" },
+    { name: "Projects", href: "/#projects" },
+    { name: "Experience", href: "/#experience" },
+    { name: "Build Notes", href: "/#build-notes" },
+    { name: "About", href: "/#about" },
+    { name: "Contact", href: "/#contact" },
   ],
 };

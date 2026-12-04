@@ -1,27 +1,34 @@
+import { DATA } from "@/lib/constants";
+
+const links = [
+  { name: "GitHub", href: DATA.socials.github },
+  { name: "LinkedIn", href: DATA.socials.linkedin },
+  { name: "X", href: DATA.socials.twitter },
+];
+
 export default function Footer() {
   return (
-    <footer className="max-w-md pb-16 text-sm text-slate sm:pb-0 mx-auto text-center mb-8">
-      <p>
-        Built with{" "}
-        <a
-          href="https://nextjs.org/"
-          className="font-medium text-slate hover:text-accent focus-visible:text-accent"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Next.js
-        </a>{" "}
-        and{" "}
-        <a
-          href="https://tailwindcss.com/"
-          className="font-medium text-slate hover:text-accent focus-visible:text-accent"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Tailwind CSS
-        </a>
-        .
-      </p>
+    <footer className="bg-pitch text-chalk">
+      <div className="container-page flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-8">
+        <p>
+          {DATA.name}, {DATA.location}
+        </p>
+        <ul className="flex flex-wrap gap-x-7">
+          {links.map((link) => (
+            <li key={link.name}>
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-block py-2.5 font-semibold underline decoration-2 underline-offset-4 hover:text-card"
+              >
+                {link.name}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </footer>
   );
 }

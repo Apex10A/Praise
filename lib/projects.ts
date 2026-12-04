@@ -1,7 +1,10 @@
 import { DATA } from "@/lib/constants";
-import type { Project, ProjectCategory, ProjectStatus } from "@/lib/types";
-
-export { hasCaseStudy } from "@/lib/case-studies";
+import type {
+  Project,
+  ProjectCategory,
+  ProjectFilter,
+  ProjectStatus,
+} from "@/lib/types";
 
 export const PROJECT_CATEGORY_LABELS: Record<ProjectCategory, string> = {
   "full-stack": "Full-stack",
@@ -19,53 +22,25 @@ export const PROJECT_STATUS_LABELS: Partial<Record<ProjectStatus, string>> = {
   paused: "Paused",
 };
 
-export const PROJECT_CATEGORY_ORDER: ProjectCategory[] = [
-  "full-stack",
-  "security",
-  "developer-tools",
-  "testing",
-  "experiments",
-  "productivity",
-  "e-commerce",
-];
-
-export type ProjectCategoryFilter = ProjectCategory | "all";
-
 export function getAllProjects(): Project[] {
   return DATA.projects;
 }
 
-export function getFeaturedProjects(): Project[] {
-  return DATA.projects.filter((project) => project.featured);
-}
+/** "All" plus every category that has at least one project. */
+export function getProjectFilters(): ProjectFilter[] {
+  const projects = getAllProjects();
+  const categories = Object.keys(PROJECT_CATEGORY_LABELS) as ProjectCategory[];
 
-export function getOtherProjects(): Project[] {
-  return DATA.projects.filter((project) => !project.featured);
-}
-
-export function getUsedProjectCategories(): ProjectCategory[] {
-  const used = new Set(DATA.projects.map((project) => project.category));
-  return PROJECT_CATEGORY_ORDER.filter((category) => used.has(category));
-}
-
-export function filterProjectsByCategory(
-  projects: Project[],
-  category: ProjectCategoryFilter
-): Project[] {
-  if (category === "all") {
-    return projects;
-  }
-
-  return projects.filter((project) => project.category === category);
-}
-
-export function countProjectsByCategory(
-  projects: Project[],
-  category: ProjectCategoryFilter
-): number {
-  return filterProjectsByCategory(projects, category).length;
+  return [
+    { id: "all" as const, label: "All", count: projects.length },
+    ...categories.map((id) => ({
+      id,
+      label: PROJECT_CATEGORY_LABELS[id],
+      count: projects.filter((project) => project.category === id).length,
+    })),
+  ].filter((filter) => filter.count > 0);
 }
 
 export function getProjectBySlug(slug: string): Project | undefined {
-  return DATA.projects.find((project) => project.slug === slug);
+  return getAllProjects().find((project) => project.slug === slug);
 }

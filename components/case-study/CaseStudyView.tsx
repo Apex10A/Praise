@@ -1,17 +1,16 @@
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
-import { SiGithub } from "react-icons/si";
 import VideoEmbed from "@/components/build-notes/VideoEmbed";
-import CaseStudyLayout from "@/components/case-study/CaseStudyLayout";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 import ProjectThumbnail from "@/components/ProjectThumbnail";
+import StatusBadge from "@/components/StatusBadge";
+import InlineCode from "@/components/case-study/InlineCode";
 import CaseStudySection, {
   CaseStudyArchitectureFlow,
   CaseStudyCodeBlock,
   CaseStudyDecisionList,
-  CaseStudyLimitationList,
-  CaseStudyOutcomeList,
+  CaseStudyList,
 } from "@/components/case-study/CaseStudySection";
-import { PROJECT_CATEGORY_LABELS, PROJECT_STATUS_LABELS } from "@/lib/projects";
 import type { CaseStudy, Project } from "@/lib/types";
 
 interface CaseStudyViewProps {
@@ -19,199 +18,143 @@ interface CaseStudyViewProps {
   caseStudy: CaseStudy;
 }
 
-function BuildNotesSection({
-  project,
-  caseStudy,
-}: {
-  project: Project;
-  caseStudy: CaseStudy;
-}) {
-  const buildNote = caseStudy.buildNote;
-
-  if (!buildNote?.videoUrl) {
-    return null;
-  }
-
-  return (
-    <CaseStudySection id="build-notes" title="Build Notes">
-      <p className="mb-6 text-light-slate">{buildNote.summary}</p>
-
-      {buildNote.topics.length > 0 && (
-        <ul
-          className="mb-6 flex flex-wrap gap-2"
-          aria-label="Topics covered in build notes"
-        >
-          {buildNote.topics.map((topic) => (
-            <li key={topic}>
-              <span className="rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
-                {topic}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <VideoEmbed
-        url={buildNote.videoUrl}
-        title={`${project.title} build walkthrough`}
-      />
-    </CaseStudySection>
-  );
-}
-
 export default function CaseStudyView({
   project,
   caseStudy,
 }: CaseStudyViewProps) {
+  const { buildNote } = caseStudy;
+
   return (
-    <CaseStudyLayout>
-      <article>
-        <header className="grid gap-8 border-b border-slate/20 pb-10 lg:grid-cols-12 lg:items-start lg:gap-10 lg:pb-12">
-          <div className="lg:col-span-5 lg:pt-1">
-            <div className="mb-4 flex flex-wrap items-center gap-2">
-              <span className="rounded-full border border-accent/20 bg-accent/5 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-accent">
-                {PROJECT_CATEGORY_LABELS[project.category]}
-              </span>
-              {project.status && PROJECT_STATUS_LABELS[project.status] && (
-                <span className="rounded-full border border-slate/30 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-slate">
-                  {PROJECT_STATUS_LABELS[project.status]}
-                </span>
-              )}
+    <>
+      <Header />
+      <main id="main">
+        <article>
+          <header className="container-page grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2 lg:gap-14">
+            <div className="flex flex-col items-start gap-5">
+              <Link
+                href="/#projects"
+                className="py-2 font-semibold underline decoration-2 underline-offset-4 hover:text-card"
+              >
+                Back to all projects
+              </Link>
+              <StatusBadge status={project.status} />
+              <h1 className="display text-[clamp(3rem,6vw,5rem)]">
+                {project.title}
+              </h1>
+              <p className="text-xl">{project.tagline}</p>
+              <p className="text-base">
+                <span className="font-semibold">Built with: </span>
+                {project.technologies.join(", ")}
+              </p>
+              <div className="flex flex-wrap gap-3.5">
+                {project.external && (
+                  <a
+                    href={project.external}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="border-2 border-card bg-card px-6 py-3 font-bold text-ink hover:border-chalk hover:bg-chalk"
+                  >
+                    Live demo
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                )}
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="border-2 border-chalk px-6 py-3 font-bold hover:bg-chalk hover:text-ink"
+                  >
+                    View code
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                )}
+              </div>
             </div>
 
-            <h1 className="text-3xl font-bold tracking-tight text-lightest-slate sm:text-[2.5rem] sm:leading-tight">
-              {project.title}
-            </h1>
-            <p className="mt-3 text-base leading-relaxed text-light-slate sm:text-lg">
-              {project.tagline}
-            </p>
-
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate/15 pt-6">
-              {project.external && (
-                <a
-                  href={project.external}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
-                >
-                  Live demo
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                </a>
-              )}
-              {project.github && (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-slate hover:text-accent"
-                  aria-label={`View ${project.title} source code`}
-                >
-                  <SiGithub size={18} />
-                  Source code
-                </a>
-              )}
-              {caseStudy.buildNote?.videoUrl && (
-                <Link
-                  href="#build-notes"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-slate hover:text-accent"
-                >
-                  Build notes
-                </Link>
-              )}
-            </div>
-
-            <ul
-              className="mt-5 flex flex-wrap gap-2"
-              aria-label="Technologies used"
-            >
-              {project.technologies.map((tech) => (
-                <li key={tech}>
-                  <span className="inline-flex items-center rounded-full bg-accent/10 px-3 py-1 text-xs font-medium leading-5 text-accent">
-                    {tech}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-7">
             <ProjectThumbnail
               src={project.image}
-              alt={project.title}
-              priority
-              variant="detail"
+              alt={`${project.title} screenshot`}
+              sizes="(max-width: 1024px) 100vw, 560px"
+              preload
+              className="border-chalk"
             />
+          </header>
+
+          <div className="bg-chalk py-16 text-ink">
+            <div className="container-page">
+              <CaseStudySection id="overview" title="Overview">
+                <p>
+                  <InlineCode text={caseStudy.overview} />
+                </p>
+              </CaseStudySection>
+
+              <CaseStudySection id="problem" title="Problem">
+                <p>
+                  <InlineCode text={caseStudy.problem} />
+                </p>
+              </CaseStudySection>
+
+              <CaseStudySection id="approach" title="Approach">
+                <p>
+                  <InlineCode text={caseStudy.approach} />
+                </p>
+              </CaseStudySection>
+
+              {caseStudy.architecture && caseStudy.architecture.length > 0 && (
+                <CaseStudySection
+                  id="architecture"
+                  title={caseStudy.architectureTitle ?? "How it works"}
+                >
+                  <CaseStudyArchitectureFlow steps={caseStudy.architecture} />
+                </CaseStudySection>
+              )}
+
+              {caseStudy.codeSnippet && (
+                <CaseStudySection id="code" title="Code highlight">
+                  <CaseStudyCodeBlock {...caseStudy.codeSnippet} />
+                </CaseStudySection>
+              )}
+
+              {caseStudy.decisions.length > 0 && (
+                <CaseStudySection id="decisions" title="Key decisions">
+                  <CaseStudyDecisionList decisions={caseStudy.decisions} />
+                </CaseStudySection>
+              )}
+
+              {caseStudy.outcomes && caseStudy.outcomes.length > 0 && (
+                <CaseStudySection id="outcomes" title="Outcomes">
+                  <CaseStudyList items={caseStudy.outcomes} />
+                </CaseStudySection>
+              )}
+
+              {caseStudy.limitations && caseStudy.limitations.length > 0 && (
+                <CaseStudySection id="limitations" title="Limitations">
+                  <CaseStudyList items={caseStudy.limitations} />
+                </CaseStudySection>
+              )}
+
+              {caseStudy.lessonsLearned &&
+                caseStudy.lessonsLearned.length > 0 && (
+                  <CaseStudySection id="learnings" title="What I learned">
+                    <CaseStudyList items={caseStudy.lessonsLearned} />
+                  </CaseStudySection>
+                )}
+
+              {buildNote?.videoUrl && (
+                <CaseStudySection id="build-notes" title="Highlights">
+                  <p className="mb-6">{buildNote.summary}</p>
+                  <VideoEmbed
+                    url={buildNote.videoUrl}
+                    title={`${project.title} build walkthrough`}
+                  />
+                </CaseStudySection>
+              )}
+            </div>
           </div>
-        </header>
-
-        <div className="mt-10 space-y-0 lg:mt-12">
-          <CaseStudySection id="overview" title="Overview">
-            <p>{caseStudy.overview}</p>
-          </CaseStudySection>
-
-          <CaseStudySection id="problem" title="Problem">
-            <p>{caseStudy.problem}</p>
-          </CaseStudySection>
-
-          <CaseStudySection id="approach" title="Approach">
-            <p>{caseStudy.approach}</p>
-          </CaseStudySection>
-
-          {caseStudy.architecture && caseStudy.architecture.length > 0 && (
-            <CaseStudySection
-              id="architecture"
-              title={caseStudy.architectureTitle ?? "How It Works"}
-            >
-              <CaseStudyArchitectureFlow steps={caseStudy.architecture} />
-            </CaseStudySection>
-          )}
-
-          {caseStudy.codeSnippet && (
-            <CaseStudySection id="code" title="Code Highlight">
-              <CaseStudyCodeBlock {...caseStudy.codeSnippet} />
-            </CaseStudySection>
-          )}
-
-          {caseStudy.decisions.length > 0 && (
-            <CaseStudySection id="decisions" title="Key Decisions">
-              <CaseStudyDecisionList decisions={caseStudy.decisions} />
-            </CaseStudySection>
-          )}
-
-          {caseStudy.outcomes && caseStudy.outcomes.length > 0 && (
-            <CaseStudySection id="outcomes" title="Outcomes">
-              <CaseStudyOutcomeList outcomes={caseStudy.outcomes} />
-            </CaseStudySection>
-          )}
-
-          {caseStudy.limitations && caseStudy.limitations.length > 0 && (
-            <CaseStudySection id="limitations" title="Limitations & Trade-offs">
-              <p className="mb-4 text-light-slate">
-                Documenting what the system does not protect against is as
-                important as what it does.
-              </p>
-              <CaseStudyLimitationList limitations={caseStudy.limitations} />
-            </CaseStudySection>
-          )}
-
-          {caseStudy.lessonsLearned && caseStudy.lessonsLearned.length > 0 && (
-            <CaseStudySection id="learnings" title="What I Learned">
-              <CaseStudyOutcomeList outcomes={caseStudy.lessonsLearned} />
-            </CaseStudySection>
-          )}
-
-          <BuildNotesSection project={project} caseStudy={caseStudy} />
-        </div>
-
-        <footer className="mt-12 border-t border-slate/20 pt-8 lg:mt-14">
-          <Link
-            href="/#projects"
-            className="text-sm font-medium text-slate transition hover:text-accent"
-          >
-            ← View all projects
-          </Link>
-        </footer>
-      </article>
-    </CaseStudyLayout>
+        </article>
+      </main>
+      <Footer />
+    </>
   );
 }

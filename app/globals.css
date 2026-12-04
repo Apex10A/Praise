@@ -1,56 +1,79 @@
 @import "tailwindcss";
 
 @theme {
-  --color-navy: #0a192f;
-  --color-light-navy: #112240;
-  --color-lightest-navy: #233554;
-  --color-slate: #8892b0;
-  --color-light-slate: #a8b2d1;
-  --color-lightest-slate: #ccd6f6;
-  --color-white: #e6f1ff;
-  --color-accent: #64ffda;
-  
-  --font-sans: var(--font-gabarito), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --color-pitch: #0d3b2a;
+  --color-pitch-line: #2c6a4f;
+  --color-pitch-edge: #4c8a6e;
+  --color-chalk: #f4f8f1;
+  --color-ink: #0d2a1e;
+  --color-grass: #16704b;
+  --color-card: #ffd43b;
 }
 
-:root {
-  --background: #0a192f;
-  --foreground: #ccd6f6;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Custom scrollbar for navy theme */
-::-webkit-scrollbar {
-  width: 12px;
-}
-
-::-webkit-scrollbar-track {
-  background: #0a192f;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #233554;
-  border: 3px solid #0a192f;
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #33445c;
+@theme inline {
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
-  a {
-    @apply transition-all duration-300;
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-pitch);
+    color: var(--color-chalk);
+  }
+
+  ::selection {
+    background-color: var(--color-card);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-barlow-condensed), ui-sans-serif, sans-serif;
+    font-weight: 800;
+    line-height: 0.9;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  .container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 80rem;
+    padding-inline: clamp(1.25rem, 5vw, 4rem);
+  }
+}
+
+/* The pitch markings are chalked on once, when the page loads. */
+.pitch-markings > * {
+  stroke-dasharray: 1;
+  animation: chalk-line 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes chalk-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .pitch-markings > * {
+    animation: none;
   }
 }

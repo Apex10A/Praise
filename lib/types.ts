@@ -7,6 +7,12 @@ export type ProjectCategory =
   | "productivity"
   | "e-commerce";
 
+export interface ProjectFilter {
+  id: ProjectCategory | "all";
+  label: string;
+  count: number;
+}
+
 export type ProjectStatus = "live" | "in-progress" | "paused";
 
 export interface Project {
