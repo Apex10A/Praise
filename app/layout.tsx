@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
-import { Gabarito } from "next/font/google";
+import { Barlow, Barlow_Condensed } from "next/font/google";
+import BackToTop from "@/components/BackToTop";
 import "./globals.css";
 
-const gabarito = Gabarito({
-  variable: "--font-gabarito",
+const barlow = Barlow({
+  variable: "--font-barlow",
   subsets: ["latin"],
+  weight: ["400", "600", "700"],
+});
+
+const barlowCondensed = Barlow_Condensed({
+  variable: "--font-barlow-condensed",
+  subsets: ["latin"],
+  weight: ["700", "800"],
 });
 
 export const metadata: Metadata = {
@@ -19,9 +27,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className={`${gabarito.variable} ${gabarito.className} bg-navy text-slate antialiased selection:bg-accent/30 selection:text-accent`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${barlow.variable} ${barlowCondensed.variable}`}
+    >
+      <body className="font-sans text-lg leading-relaxed antialiased">
+        <a
+          href="#main"
+          className="sr-only z-50 bg-card px-5 py-3 font-bold text-ink focus:not-sr-only focus:absolute focus:left-4 focus:top-4"
+        >
+          Skip to content
+        </a>
         {children}
+        <BackToTop />
       </body>
     </html>
   );

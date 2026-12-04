@@ -1,41 +1,39 @@
-"use client";
-
 import SectionHeading from "@/components/SectionHeading";
 import { DATA } from "@/lib/constants";
-import { motion } from "framer-motion";
 
 export default function About() {
   return (
-    <section
-      id="about"
-      className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24"
-    >
-      <SectionHeading id="about-heading" title="About" />
+    <section id="about" className="bg-chalk py-18 text-ink sm:py-22">
+      <div className="container-page">
+        <SectionHeading title="Player profile" />
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        viewport={{ once: true }}
-      >
-        {/* <div className="mb-8 hidden max-w-2xl lg:block">
-          <p className="text-2xl font-bold tracking-tight text-lightest-slate">
-            {DATA.headline}
-          </p>
-          <p className="mt-1 text-xl font-bold tracking-tight text-slate">
-            {DATA.headlineAccent}
-          </p>
-        </div> */}
+        <div className="grid gap-12 lg:grid-cols-[1fr_24rem] lg:gap-16">
+          <div className="max-w-2xl space-y-5">
+            {DATA.about.split("\n\n").map((paragraph) => (
+              <p
+                key={paragraph}
+                dangerouslySetInnerHTML={{ __html: paragraph }}
+              />
+            ))}
+          </div>
 
-        <div className="text-left">
-          <p
-            className="text-light-slate leading-relaxed whitespace-pre-wrap"
-            dangerouslySetInnerHTML={{
-              __html: DATA.about.replace(/\n/g, "<br />"),
-            }}
-          />
+          <dl className="self-start border-[3px] border-pitch">
+            {DATA.profile.map((fact) => (
+              <div
+                key={fact.label}
+                className="border-b-2 border-pitch px-5 py-4 last:border-b-0"
+              >
+                <dt className="text-base font-semibold text-grass">
+                  {fact.label}
+                </dt>
+                <dd className="font-display text-2xl font-bold leading-tight">
+                  {fact.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

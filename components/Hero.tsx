@@ -1,28 +1,43 @@
-"use client";
-
 import { DATA } from "@/lib/constants";
-import { motion } from "framer-motion";
 
 export default function Hero() {
   return (
     <section
       aria-label="Introduction"
-      className="mb-12 scroll-mt-16 lg:hidden md:mb-16"
+      className="relative overflow-hidden border-b-[3px] border-chalk"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1280 620"
+        preserveAspectRatio="xMidYMid slice"
+        className="pitch-markings absolute inset-0 h-full w-full fill-none stroke-pitch-line stroke-[3]"
       >
-        <p className="mb-3 font-mono text-sm text-accent">{DATA.role}</p>
-        <h2 className="text-3xl font-bold tracking-tight text-lightest-slate sm:text-5xl">
+        <path pathLength={1} d="M900 0V620" />
+        <circle pathLength={1} cx="900" cy="310" r="190" />
+        <path pathLength={1} d="M1280 130H1130V490H1280" />
+      </svg>
+
+      <div className="container-page relative flex flex-col items-start gap-7 py-16 sm:py-20 lg:py-24">
+        <h1 className="display max-w-[940px] text-[clamp(3.6rem,11vw,9.25rem)] tracking-[-0.015em]">
           {DATA.headline}
-        </h2>
-        <p className="mt-2 text-2xl font-bold tracking-tight text-slate sm:text-4xl">
-          {DATA.headlineAccent}
-        </p>
-        <p className="mt-6 max-w-lg leading-relaxed text-light-slate">{DATA.intro}</p>
-      </motion.div>
+        </h1>
+        <p className="max-w-xl text-xl">{DATA.intro}</p>
+        <div className="flex flex-wrap gap-3.5">
+          <a
+            href={DATA.socials.email}
+            className="border-2 border-card bg-card px-6 py-3 font-bold text-ink hover:border-chalk hover:bg-chalk"
+          >
+            Email me
+          </a>
+          <a
+            href={DATA.resume.url}
+            download={DATA.resume.fileName}
+            className="border-2 border-chalk bg-pitch px-6 py-3 font-bold hover:bg-chalk hover:text-ink"
+          >
+            Download CV
+          </a>
+        </div>
+      </div>
     </section>
   );
 }

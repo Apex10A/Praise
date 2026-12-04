@@ -2,17 +2,21 @@ import Link from "next/link";
 
 export default function ProjectNotFound() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-navy px-6 text-center">
-      <h1 className="text-2xl font-bold text-lightest-slate">Project not found</h1>
-      <p className="mt-2 text-slate">
-        This case study doesn&apos;t exist or hasn&apos;t been published yet.
+    <main
+      id="main"
+      className="container-page flex min-h-screen flex-col items-start justify-center gap-5"
+    >
+      <h1 className="display text-[clamp(3rem,8vw,6rem)]">Offside</h1>
+      <p className="text-xl">
+        This project page doesn&apos;t exist, or it hasn&apos;t been published
+        yet.
       </p>
       <Link
         href="/#projects"
-        className="mt-6 text-sm font-medium text-accent hover:underline"
+        className="bg-card px-6 py-3 font-bold text-ink hover:bg-chalk"
       >
-        Back to projects
+        See all projects
       </Link>
-    </div>
+    </main>
   );
 }

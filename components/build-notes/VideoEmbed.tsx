@@ -9,7 +9,7 @@ export default function VideoEmbed({ url, title }: VideoEmbedProps) {
   const embedUrl = toEmbedUrl(url);
 
   return (
-    <div className="aspect-video overflow-hidden rounded border border-slate/20 bg-light-navy/40">
+    <div className="aspect-video overflow-hidden border-[3px] border-pitch bg-ink">
       <iframe
         src={embedUrl}
         title={title}
