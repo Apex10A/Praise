@@ -1,7 +1,7 @@
 "use client";
 
 import { DATA } from "@/lib/constants";
-import { SiGithub, SiInstagram, SiX } from "react-icons/si";
+import { SiGithub, SiX } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa";
 
 export default function Socials() {
@@ -9,7 +9,6 @@ export default function Socials() {
     { icon: SiGithub, href: DATA.socials.github, name: "GitHub" },
     { icon: FaLinkedin, href: DATA.socials.linkedin, name: "LinkedIn" },
     { icon: SiX, href: DATA.socials.twitter, name: "Twitter" },
-    { icon: SiInstagram, href: DATA.socials.instagram, name: "Instagram" },
   ];
 
   return (

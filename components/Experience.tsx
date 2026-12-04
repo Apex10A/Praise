@@ -8,7 +8,7 @@ import { ExternalLink } from "lucide-react";
 function ExperienceDescription({ description }: { description: string[] }) {
   if (description.length === 1) {
     return (
-      <p className="mt-2 text-sm leading-normal text-slate">{description[0]}</p>
+      <p className="mt-2 text-[15px] leading-relaxed text-light-slate">{description[0]}</p>
     );
   }
 
@@ -17,7 +17,7 @@ function ExperienceDescription({ description }: { description: string[] }) {
       {description.map((item) => (
         <li
           key={item}
-          className="relative pl-5 text-sm leading-normal text-slate before:absolute before:left-0 before:top-2 before:h-1 before:w-1 before:rounded-full before:bg-accent"
+          className="relative pl-5 text-[15px] leading-relaxed text-light-slate before:absolute before:left-0 before:top-2.5 before:h-1 before:w-1 before:rounded-full before:bg-accent"
         >
           {item}
         </li>
@@ -77,18 +77,20 @@ export default function Experience() {
                 </h3>
                 <p className="mt-1 text-xs text-light-slate">{exp.location}</p>
                 <ExperienceDescription description={exp.description} />
-                <ul
-                  className="mt-4 flex flex-wrap"
-                  aria-label="Technologies used"
-                >
-                  {exp.technologies.map((tech) => (
-                    <li key={tech} className="mr-1.5 mt-2">
-                      <div className="flex items-center rounded-full bg-accent/10 px-3 py-1 text-xs font-medium leading-5 text-accent">
-                        {tech}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
+                {exp.technologies.length > 0 && (
+                  <ul
+                    className="mt-4 flex flex-wrap"
+                    aria-label="Technologies used"
+                  >
+                    {exp.technologies.map((tech) => (
+                      <li key={tech} className="mr-1.5 mt-2">
+                        <div className="flex items-center rounded-full bg-accent/10 px-3 py-1 text-xs font-medium leading-5 text-accent">
+                          {tech}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </div>
           </motion.li>

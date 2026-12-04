@@ -1,9 +1,10 @@
 import { DATA } from "@/lib/constants";
-import type { Project, ProjectCategory } from "@/lib/types";
+import type { Project, ProjectCategory, ProjectStatus } from "@/lib/types";
 
 export { hasCaseStudy } from "@/lib/case-studies";
 
 export const PROJECT_CATEGORY_LABELS: Record<ProjectCategory, string> = {
+  "full-stack": "Full-stack",
   security: "Security",
   "developer-tools": "Developer Tools",
   testing: "Testing & Quality",
@@ -12,7 +13,14 @@ export const PROJECT_CATEGORY_LABELS: Record<ProjectCategory, string> = {
   "e-commerce": "E-commerce",
 };
 
+/** Statuses without a label (live) show no badge. */
+export const PROJECT_STATUS_LABELS: Partial<Record<ProjectStatus, string>> = {
+  "in-progress": "In progress",
+  paused: "Paused",
+};
+
 export const PROJECT_CATEGORY_ORDER: ProjectCategory[] = [
+  "full-stack",
   "security",
   "developer-tools",
   "testing",

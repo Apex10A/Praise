@@ -3,8 +3,14 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Download, Mail } from "lucide-react";
+import { getBuildNotes } from "@/lib/build-notes";
 import { DATA } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+
+// The Build Notes section only renders once a walkthrough video exists.
+const navLinks = DATA.navLinks.filter(
+  (link) => link.href !== "#build-notes" || getBuildNotes().length > 0
+);
 
 export default function Sidebar() {
   const [activeSection, setActiveSection] = useState("");
@@ -37,13 +43,13 @@ export default function Sidebar() {
         <h2 className="mt-3 text-lg font-medium tracking-tight text-lightest-slate sm:text-xl">
           {DATA.role}
         </h2>
-        <p className="mt-4 hidden max-w-xs leading-normal text-slate lg:block">
+        <p className="mt-4 hidden max-w-xs leading-normal text-light-slate lg:block">
           {DATA.intro}
         </p>
 
         <nav className="nav hidden lg:block" aria-label="In-page jump links">
           <ul className="mt-16 w-max">
-            {DATA.navLinks.map((link) => (
+            {navLinks.map((link) => (
               <li key={link.href}>
                 <Link
                   className="group relative flex items-center py-3"

@@ -16,6 +16,7 @@ function buildProjectCounts() {
   const allProjects = getAllProjects();
   const counts: Record<ProjectCategoryFilter, number> = {
     all: allProjects.length,
+    "full-stack": 0,
     security: 0,
     "developer-tools": 0,
     testing: 0,
@@ -65,9 +66,9 @@ export default function Projects() {
     >
       <SectionHeading id="projects-heading" title="Projects" />
 
-      <p className="mb-6 max-w-2xl text-sm leading-relaxed text-slate">
+      <p className="mb-6 max-w-2xl text-[15px] leading-relaxed text-light-slate">
         Selected work where architecture, security, and engineering discipline
-        matter as much as the UI — with detailed case studies on featured
+        matter as much as the UI — with detailed case studies on selected
         projects.
       </p>
 
