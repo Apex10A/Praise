@@ -8,7 +8,7 @@ export const DATA = {
   email: "pafolabi740@gmail.com",
   headline: "Frontend engineer, ready to play",
   intro:
-    "I build accessible websites and mobile apps, with 1.5+ years of professional experience. Open to roles in Lagos, remote, or international.",
+    "I build accessible websites and mobile apps, with 1.5+ years of professional experience. Open to roles in Lagos and international remote roles.",
   about: `I'm a frontend engineer with <strong>1.5+ years of professional experience</strong> building web and mobile products with Next.js, React, TypeScript, and React Native. I draw in my spare time, so I care about the small design choices that make a product feel human.
 
 Until November 2026 I was at <strong>Cleaques</strong>, where I built the complete web app for a grassroots sports platform, plus the vendor dashboard and admin panel for a travel marketplace serving the African and Caribbean diaspora.
@@ -21,7 +21,7 @@ When I'm not coding you'll usually find me drawing, in a self-development book, 
   profile: [
     { label: "Position", value: "Frontend engineer" },
     { label: "Experience", value: "1.5+ years professional" },
-    { label: "Available for", value: "Lagos, remote, or international roles" },
+    { label: "Available for", value: "Lagos and international remote roles" },
     { label: "Main tools", value: "Next.js, React, TypeScript, React Native" },
     { label: "Education", value: "BTech Software Engineering, FUTA" },
   ],
@@ -125,7 +125,6 @@ When I'm not coding you'll usually find me drawing, in a self-development book, 
         "I built this alone. Browse shirts on a virtual clothes rail, pull one out to see its matching Ankara trousers, and view the set on a model. Save favourites, choose sizes, and send the order straight to WhatsApp. The demo shows a fictional shop.",
       featured: true,
       category: "e-commerce",
-      status: "in-progress",
       technologies: [
         "Next.js",
         "React",
@@ -202,6 +201,19 @@ When I'm not coding you'll usually find me drawing, in a self-development book, 
       image: "/hhabit-tracker.png",
     },
     {
+      slug: "ember-and-pepper",
+      title: "Ember & Pepper",
+      tagline: "Pick your dishes, then send the order straight to WhatsApp.",
+      description:
+        "I built this alone. It's a menu website for small food vendors. Customers browse the dishes, add what they want and see a running total, then open WhatsApp with the order already written out. The demo shows a made-up Lagos food business.",
+      featured: false,
+      category: "e-commerce",
+      technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+      github: "https://github.com/Apex10A/chow",
+      external: "https://chow-three.vercel.app",
+      image: "/ember-and-pepper.png",
+    },
+    {
       slug: "editorial-portfolio-sveltekit",
       title: "Editorial Portfolio — SvelteKit",
       tagline: "A portfolio website designed like a newspaper front page.",
@@ -273,7 +285,7 @@ When I'm not coding you'll usually find me drawing, in a self-development book, 
   hiring: {
     headline: "Need a new signing?",
     message:
-      "I'm open to frontend engineering roles in Lagos, remote, or international. Whether you're hiring or just want to talk shop, my inbox is open.",
+      "I'm open to frontend engineering roles in Lagos and international remote roles. Whether you're hiring or just want to talk shop, my inbox is open.",
   },
   navLinks: [
     { name: "Projects", href: "/#projects" },
