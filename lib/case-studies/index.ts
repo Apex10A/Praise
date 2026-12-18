@@ -1,14 +1,14 @@
 import { aiPageSummarizerCaseStudy } from "@/lib/case-studies/ai-page-summarizer";
 import { habitTrackerCaseStudy } from "@/lib/case-studies/habit-tracker-pwa";
 import { lanternCaseStudy } from "@/lib/case-studies/lantern";
-import { mutterboxCaseStudy } from "@/lib/case-studies/mutterbox";
+import { theRailCaseStudy } from "@/lib/case-studies/the-rail";
 import type { CaseStudy } from "@/lib/types";
 
 const CASE_STUDIES: CaseStudy[] = [
+  theRailCaseStudy,
   aiPageSummarizerCaseStudy,
   lanternCaseStudy,
   habitTrackerCaseStudy,
-  mutterboxCaseStudy,
 ];
 
 export function getAllCaseStudies(): CaseStudy[] {
