@@ -19,6 +19,15 @@ interface ProjectBoardProps {
 
 export default function ProjectBoard({ entries, filters }: ProjectBoardProps) {
   const [active, setActive] = useState<ProjectFilter["id"]>("all");
+  /** Cards rise in as you scroll at first, then slide in on each filter change. */
+  const [filtered, setFiltered] = useState(false);
+  const motionProps = (index: number) =>
+    filtered
+      ? {
+          className: "card-in",
+          style: { "--i": index } as React.CSSProperties,
+        }
+      : { "data-reveal": "" };
 
   const visible = entries.filter(
     (entry) => active === "all" || entry.category === active
@@ -31,6 +40,7 @@ export default function ProjectBoard({ entries, filters }: ProjectBoardProps) {
       <div
         role="group"
         aria-label="Filter projects by category"
+        data-reveal
         className="mb-12 flex flex-wrap gap-2.5"
       >
         {filters.map((filter) => (
@@ -38,9 +48,12 @@ export default function ProjectBoard({ entries, filters }: ProjectBoardProps) {
             key={filter.id}
             type="button"
             aria-pressed={active === filter.id}
-            onClick={() => setActive(filter.id)}
+            onClick={() => {
+              setActive(filter.id);
+              setFiltered(true);
+            }}
             className={cn(
-              "min-h-11 cursor-pointer border-2 border-ink px-4 text-base font-semibold",
+              "min-h-11 cursor-pointer border-2 border-ink px-4 text-base font-semibold active:scale-95",
               active === filter.id ? "bg-ink text-chalk" : "hover:bg-card"
             )}
           >
@@ -52,9 +65,14 @@ export default function ProjectBoard({ entries, filters }: ProjectBoardProps) {
       {starters.length > 0 && (
         <>
           <h3 className="sr-only">Featured projects</h3>
-          <ul className="grid gap-x-9 gap-y-14 min-[900px]:grid-cols-2">
-            {starters.map((entry) => (
-              <li key={entry.slug}>{entry.card}</li>
+          <ul
+            key={active}
+            className="grid gap-x-9 gap-y-14 min-[900px]:grid-cols-2"
+          >
+            {starters.map((entry, index) => (
+              <li key={entry.slug} {...motionProps(index)}>
+                {entry.card}
+              </li>
             ))}
           </ul>
         </>
@@ -62,10 +80,15 @@ export default function ProjectBoard({ entries, filters }: ProjectBoardProps) {
 
       {squad.length > 0 && (
         <div className={starters.length > 0 ? "mt-20" : undefined}>
-          <h3 className="display mb-6 text-5xl">Also in the squad</h3>
-          <ul className="border-b-2 border-ink">
-            {squad.map((entry) => (
-              <li key={entry.slug}>{entry.card}</li>
+          <h3 data-reveal="left" className="display mb-6 text-5xl">Also in the squad</h3>
+          <ul key={active} className="border-b-2 border-ink">
+            {squad.map((entry, index) => (
+              <li
+                key={entry.slug}
+                {...motionProps(starters.length + index)}
+              >
+                {entry.card}
+              </li>
             ))}
           </ul>
         </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Barlow, Barlow_Condensed } from "next/font/google";
 import BackToTop from "@/components/BackToTop";
 import CursorBall from "@/components/CursorBall";
+import Motion from "@/components/Motion";
 import "./globals.css";
 
 const barlow = Barlow({
@@ -43,6 +44,7 @@ export default function RootLayout({
         {children}
         <BackToTop />
         <CursorBall />
+        <Motion />
       </body>
     </html>
   );
