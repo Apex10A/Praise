@@ -37,6 +37,11 @@ export default function ProjectCard({
             : "(max-width: 768px) 100vw, 280px"
         }
         className={cn("thumb-zoom", !isStarter && "md:w-70 md:shrink-0")}
+        video={
+          isStarter && project.video
+            ? { src: project.video, title: project.title }
+            : undefined
+        }
       />
 
       <div className="flex min-w-0 items-start gap-4 sm:gap-5">

@@ -78,6 +78,11 @@ export default function CaseStudyView({
               sizes="(max-width: 1024px) 100vw, 560px"
               preload
               className="kickoff-after border-chalk"
+              video={
+                project.video
+                  ? { src: project.video, title: project.title }
+                  : undefined
+              }
             />
           </header>
 
