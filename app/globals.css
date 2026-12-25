@@ -54,7 +54,7 @@
 }
 
 /* The pitch markings are chalked on once, when the page loads. */
-.pitch-markings > * {
+.pitch-markings > :not(.hero-ball) {
   stroke-dasharray: 1;
   animation: chalk-line 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -75,5 +75,186 @@
 
   .pitch-markings > * {
     animation: none;
+  }
+}
+
+/* ---------- Motion ----------
+   Everything below is skipped for people who ask their device for less motion.
+   Content is only hidden once the reveal script has run (html.motion-ready),
+   so the page still shows in full without JavaScript. */
+
+/* Lenis smooth scrolling: it drives the scroll, so the browser's own smoothing steps aside. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a,
+  button {
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  /* Buttons lift on hover and press down on click, like a studded boot on chalk. */
+  @media (hover: hover) {
+    .lift:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 3px 3px 0 currentColor;
+    }
+
+    .group:hover .thumb-zoom img {
+      transform: scale(1.045);
+    }
+
+    .group:hover .shirt-number {
+      transform: translateY(-6px) rotate(-6deg);
+      color: var(--color-pitch);
+    }
+
+    .nav-link:hover {
+      background-size: 100% 3px;
+    }
+  }
+
+  .lift:active {
+    transform: translate(0, 0);
+    box-shadow: none;
+  }
+
+  /* Scroll reveals */
+  html.motion-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(2.25rem);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  html.motion-ready [data-reveal="left"] {
+    transform: translateX(-3rem);
+  }
+
+  html.motion-ready [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Hero: the headline rises in word by word, then the rest follows. */
+  .kickoff-word {
+    display: inline-block;
+    animation: kickoff-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i) * 90ms + 150ms);
+  }
+
+  .kickoff-after {
+    animation: kickoff-fade 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--delay, 600ms);
+  }
+
+  /* The ball rolls in from the touchline and stops on the centre spot. */
+  .hero-ball {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ball-roll 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+  }
+
+  /* Project cards slide in again whenever the filter changes. */
+  .card-in {
+    animation: kickoff-fade 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i) * 70ms);
+  }
+
+  /* Screenshots zoom gently when you point at a project. */
+  .thumb-zoom img {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .shirt-number {
+    transition:
+      transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+      color 0.3s ease;
+  }
+
+  /* Nav links get a chalk line that runs out from the left. */
+  .nav-link {
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 3px
+      no-repeat;
+    transition:
+      background-size 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.2s ease;
+  }
+
+  /* A thin progress bar along the top, where the browser supports scroll timelines. */
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 60;
+      height: 4px;
+      background: var(--color-card);
+      transform-origin: left;
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+      pointer-events: none;
+    }
+  }
+}
+
+@keyframes kickoff-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.6em) rotate(2deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes kickoff-fade {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ball-roll {
+  from {
+    opacity: 0;
+    transform: translateX(420px) rotate(400deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }

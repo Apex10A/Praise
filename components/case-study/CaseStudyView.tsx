@@ -30,7 +30,7 @@ export default function CaseStudyView({
       <main id="main">
         <article>
           <header className="container-page grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2 lg:gap-14">
-            <div className="flex flex-col items-start gap-5">
+            <div className="kickoff-after flex flex-col items-start gap-5" style={{ "--delay": "0ms" } as React.CSSProperties}>
               <Link
                 href="/#projects"
                 className="py-2 font-semibold underline decoration-2 underline-offset-4 hover:text-card"
@@ -52,7 +52,7 @@ export default function CaseStudyView({
                     href={project.external}
                     target="_blank"
                     rel="noreferrer"
-                    className="border-2 border-card bg-card px-6 py-3 font-bold text-ink hover:border-chalk hover:bg-chalk"
+                    className="lift border-2 border-card bg-card px-6 py-3 font-bold text-ink hover:border-chalk hover:bg-chalk"
                   >
                     Live demo
                     <span className="sr-only"> (opens in a new tab)</span>
@@ -63,7 +63,7 @@ export default function CaseStudyView({
                     href={project.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="border-2 border-chalk px-6 py-3 font-bold hover:bg-chalk hover:text-ink"
+                    className="lift border-2 border-chalk px-6 py-3 font-bold hover:bg-chalk hover:text-ink"
                   >
                     View code
                     <span className="sr-only"> (opens in a new tab)</span>
@@ -77,7 +77,12 @@ export default function CaseStudyView({
               alt={`${project.title} screenshot`}
               sizes="(max-width: 1024px) 100vw, 560px"
               preload
-              className="border-chalk"
+              className="kickoff-after border-chalk"
+              video={
+                project.video
+                  ? { src: project.video, title: project.title }
+                  : undefined
+              }
             />
           </header>
 

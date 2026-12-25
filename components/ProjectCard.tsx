@@ -23,7 +23,7 @@ export default function ProjectCard({
   return (
     <article
       className={cn(
-        "flex flex-col gap-5",
+        "group flex flex-col gap-5",
         !isStarter &&
           "border-t-2 border-ink py-8 md:flex-row md:items-start md:gap-8"
       )}
@@ -36,13 +36,18 @@ export default function ProjectCard({
             ? "(max-width: 900px) 100vw, 560px"
             : "(max-width: 768px) 100vw, 280px"
         }
-        className={isStarter ? undefined : "md:w-70 md:shrink-0"}
+        className={cn("thumb-zoom", !isStarter && "md:w-70 md:shrink-0")}
+        video={
+          isStarter && project.video
+            ? { src: project.video, title: project.title }
+            : undefined
+        }
       />
 
       <div className="flex min-w-0 items-start gap-4 sm:gap-5">
         <p
           aria-hidden="true"
-          className="w-14 shrink-0 font-display text-7xl font-extrabold leading-[0.8] tracking-tight text-grass sm:w-18 sm:text-[5.5rem]"
+          className="shirt-number w-14 shrink-0 font-display text-7xl font-extrabold leading-[0.8] tracking-tight text-grass sm:w-18 sm:text-[5.5rem]"
         >
           {number}
         </p>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { scrollToTarget } from "@/lib/smooth-scroll";
 
 const SHOW_AFTER_PX = 600;
 
@@ -23,8 +24,7 @@ export default function BackToTop() {
     <button
       type="button"
       aria-label="Back to top"
-      // Smooth or instant is decided by scroll-behavior in globals.css.
-      onClick={() => window.scrollTo({ top: 0 })}
+      onClick={() => scrollToTarget(0)}
       className="fixed bottom-5 right-5 z-40 flex size-12 cursor-pointer items-center justify-center border-[3px] border-ink bg-card text-ink hover:bg-chalk sm:bottom-8 sm:right-8"
     >
       <svg

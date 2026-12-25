@@ -12,6 +12,7 @@ export default function Experience() {
         {DATA.experience.map((exp) => (
           <li
             key={exp.company}
+            data-reveal
             className="grid gap-x-10 gap-y-4 border-t-2 border-pitch-edge py-8 lg:grid-cols-[17rem_1fr]"
           >
             <div>

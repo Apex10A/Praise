@@ -29,6 +29,8 @@ export interface Project {
   /** Omit when there is no live demo; the demo link is hidden. */
   external?: string;
   image: string;
+  /** Short silent clip of the site in use, shown over the screenshot. */
+  video?: string;
 }
 
 export interface Education {

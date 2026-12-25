@@ -23,7 +23,7 @@ export default function Header() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="inline-block py-2.5 text-base font-semibold hover:text-card sm:text-lg"
+                  className="nav-link inline-block py-2.5 text-base font-semibold hover:text-card sm:text-lg"
                 >
                   {link.name}
                 </Link>

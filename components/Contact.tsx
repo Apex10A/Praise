@@ -4,17 +4,17 @@ export default function Contact() {
   return (
     <section id="contact" className="bg-card py-16 text-ink sm:py-20">
       <div className="container-page flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
-        <div className="max-w-2xl">
+        <div data-reveal className="max-w-2xl">
           <h2 className="display text-[clamp(3rem,7vw,5.5rem)]">
             {DATA.hiring.headline}
           </h2>
           <p className="mt-4 text-xl">{DATA.hiring.message}</p>
         </div>
 
-        <div className="flex flex-col items-start gap-3">
+        <div data-reveal className="flex flex-col items-start gap-3">
           <a
             href={DATA.socials.email}
-            className="border-2 border-ink bg-ink px-6 py-3 font-bold text-white hover:bg-card hover:text-ink"
+            className="lift border-2 border-ink bg-ink px-6 py-3 font-bold text-white hover:bg-card hover:text-ink"
           >
             {DATA.email}
           </a>

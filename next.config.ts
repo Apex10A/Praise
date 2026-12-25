@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // A stray lockfile higher up the disk would otherwise be taken as the root.
+  turbopack: {
+    root: import.meta.dirname,
+  },
 };
 
 export default nextConfig;

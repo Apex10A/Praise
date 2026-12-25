@@ -13,6 +13,7 @@ export default function CaseStudySection({
   return (
     <section
       id={id}
+      data-reveal
       className="grid scroll-mt-6 grid-cols-1 gap-x-10 gap-y-4 border-t-2 border-ink py-10 first:border-t-0 first:pt-0 lg:grid-cols-[17rem_minmax(0,1fr)]"
     >
       <h2 className="font-display text-4xl font-bold leading-none">{title}</h2>

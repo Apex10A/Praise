@@ -8,7 +8,7 @@ export default function About() {
         <SectionHeading title="Player profile" />
 
         <div className="grid gap-12 lg:grid-cols-[1fr_24rem] lg:gap-16">
-          <div className="max-w-2xl space-y-5">
+          <div data-reveal className="max-w-2xl space-y-5">
             {DATA.about.split("\n\n").map((paragraph) => (
               <p
                 key={paragraph}
@@ -17,7 +17,7 @@ export default function About() {
             ))}
           </div>
 
-          <dl className="self-start border-[3px] border-pitch">
+          <dl data-reveal className="self-start border-[3px] border-pitch">
             {DATA.profile.map((fact) => (
               <div
                 key={fact.label}
